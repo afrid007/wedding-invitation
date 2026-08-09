@@ -2,1746 +2,1576 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    >
+<title>Aneesha & Dhanu | Wedding Invitation</title>
 
-    <meta name="theme-color" content="#16090b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <title>Aneesha & Dhanu Reddy | Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 
-    <!-- Elegant wedding fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap"
-        rel="stylesheet"
-    >
+/* =========================================================
+   RESET
+========================================================= */
 
-    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        /* =========================================================
-           GLOBAL
-        ========================================================= */
+html {
+    scroll-behavior: smooth;
+}
 
-        * {
-            box-sizing: border-box;
-        }
+body {
+    background: #120507;
+    color: #fff5e8;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    overflow-x: hidden;
+}
 
-        html {
-            scroll-behavior: smooth;
-        }
+button {
+    font-family: inherit;
+}
 
-        body {
-            margin: 0;
-            background: #120608;
-            color: #fff8ed;
-            overflow-x: hidden;
-            font-family: "Cormorant Garamond", Georgia, serif;
-        }
 
-        button {
-            font-family: inherit;
-        }
+/* =========================================================
+   OPENING SCREEN
+========================================================= */
 
-        /* =========================================================
-           MAIN HERO
-        ========================================================= */
+.opening-screen {
 
-        .hero {
-            position: relative;
-            width: 100%;
-            min-height: 100vh;
-            min-height: 100svh;
-            overflow: hidden;
+    position: fixed;
 
-            display: flex;
-            justify-content: center;
-            align-items: center;
+    inset: 0;
 
-            background: #16090b;
-        }
+    width: 100%;
+    height: 100svh;
 
-        /*
-            Generated wedding artwork.
+    z-index: 100;
 
-            Make sure your GitHub repository contains:
+    display: flex;
 
-            assets/
-                envelope.jpg
-                couple.jpg
-        */
+    justify-content: center;
+    align-items: center;
 
-        .hero-background {
-            position: absolute;
-            inset: -5%;
+    overflow: hidden;
 
-            width: 110%;
-            height: 110%;
+    background:
+        radial-gradient(
+            circle at center,
+            #3a1718 0%,
+            #1b080b 45%,
+            #090203 100%
+        );
 
-            object-fit: cover;
+    transition:
+        opacity 1.5s ease,
+        visibility 1.5s ease;
+}
 
-            filter:
-                brightness(0.72)
-                saturate(1.12)
-                contrast(1.05);
 
-            transform: scale(1.04);
+/* subtle cinematic light */
 
-            transition:
-                transform 10s ease,
-                filter 2s ease;
-        }
+.opening-screen::before {
 
-        .hero.opened .hero-background {
-            transform: scale(1.14);
+    content: "";
 
-            filter:
-                brightness(0.95)
-                saturate(1.15)
-                contrast(1.04);
-        }
+    position: absolute;
 
-        /* Cinematic dark overlay */
+    width: 70vw;
+    height: 70vw;
 
-        .cinematic-overlay {
-            position: absolute;
-            inset: 0;
+    max-width: 700px;
+    max-height: 700px;
 
-            background:
-                radial-gradient(
-                    circle at center,
-                    transparent 20%,
-                    rgba(10, 2, 4, 0.75) 100%
-                );
+    border-radius: 50%;
 
-            z-index: 2;
+    background:
+        radial-gradient(
+            circle,
+            rgba(226, 166, 91, 0.14),
+            transparent 65%
+        );
 
-            pointer-events: none;
-        }
+    animation:
+        ambientLight 5s ease-in-out infinite;
+}
 
-        /* =========================================================
-           FLOATING PARTICLES
-        ========================================================= */
+@keyframes ambientLight {
 
-        .particles {
-            position: absolute;
-            inset: 0;
+    0%, 100% {
+        transform: scale(0.9);
+        opacity: 0.6;
+    }
 
-            z-index: 4;
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
 
-            pointer-events: none;
 
-            overflow: hidden;
-        }
+/* =========================================================
+   DECORATIVE FLOWERS
+========================================================= */
 
-        .particle {
-            position: absolute;
+.flower {
 
-            top: -50px;
+    position: absolute;
 
-            color: #ffd7dc;
+    color: rgba(255, 210, 190, 0.55);
 
-            opacity: 0;
+    font-size: 22px;
 
-            animation:
-                fall linear forwards;
-        }
+    pointer-events: none;
 
-        @keyframes fall {
+    animation:
+        floatingFlower 7s ease-in-out infinite;
+}
 
-            0% {
-                transform:
-                    translate3d(0, -40px, 0)
-                    rotate(0deg)
-                    scale(0.7);
+.flower.one {
+    top: 15%;
+    left: 12%;
+}
 
-                opacity: 0;
-            }
+.flower.two {
+    top: 22%;
+    right: 13%;
+    animation-delay: 1.5s;
+}
 
-            10% {
-                opacity: 0.9;
-            }
+.flower.three {
+    bottom: 17%;
+    left: 15%;
+    animation-delay: 3s;
+}
 
-            50% {
-                transform:
-                    translate3d(var(--drift), 50vh, 0)
-                    rotate(180deg)
-                    scale(1);
-            }
+.flower.four {
+    bottom: 20%;
+    right: 12%;
+    animation-delay: 4s;
+}
 
-            100% {
-                transform:
-                    translate3d(calc(var(--drift) * -1), 110vh, 0)
-                    rotate(360deg)
-                    scale(0.6);
+@keyframes floatingFlower {
 
-                opacity: 0;
-            }
-        }
+    0%, 100% {
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
 
-        /* =========================================================
-           OPENING CONTENT
-        ========================================================= */
+    50% {
+        transform:
+            translateY(-20px)
+            rotate(12deg);
+    }
+}
 
-        .opening {
-            position: relative;
 
-            z-index: 10;
+/* =========================================================
+   ENVELOPE CONTAINER
+========================================================= */
 
-            width: min(90%, 650px);
+.envelope-wrapper {
 
-            text-align: center;
+    position: relative;
 
-            transition:
-                opacity 1s ease,
-                transform 1s ease;
-        }
+    z-index: 10;
 
-        .hero.opened .opening {
-            opacity: 0;
-            transform: translateY(-80px) scale(0.9);
-            pointer-events: none;
-        }
+    width: min(88vw, 480px);
 
-        .small-text {
-            font-size: 13px;
+    text-align: center;
 
-            text-transform: uppercase;
+    transition:
+        transform 1s ease,
+        opacity 1s ease;
+}
 
-            letter-spacing: 0.38em;
 
-            color: #e8c98c;
+/* =========================================================
+   ENVELOPE
+========================================================= */
 
-            margin-bottom: 22px;
-        }
+.envelope {
 
-        .invitation-title {
-            font-family: "Great Vibes", cursive;
+    position: relative;
 
-            font-size: clamp(54px, 11vw, 95px);
+    width: 100%;
 
-            font-weight: 400;
+    aspect-ratio: 1.55 / 1;
 
-            margin: 0 0 10px;
+    margin: auto;
 
-            color: #fff5e7;
+    cursor: pointer;
 
-            text-shadow:
-                0 4px 25px rgba(0, 0, 0, 0.5);
-        }
+    perspective: 1200px;
 
-        .opening-subtitle {
-            font-size: 20px;
+    filter:
+        drop-shadow(
+            0 25px 45px rgba(0,0,0,0.55)
+        );
 
-            letter-spacing: 0.08em;
+    animation:
+        envelopeFloat 4s ease-in-out infinite;
+}
 
-            color: #f3dfc0;
-        }
+@keyframes envelopeFloat {
 
-        /* =========================================================
-           WAX SEAL
-        ========================================================= */
+    0%, 100% {
+        transform: translateY(0);
+    }
 
-        .seal-container {
-            display: flex;
+    50% {
+        transform: translateY(-10px);
+    }
+}
 
-            justify-content: center;
 
-            margin: 35px 0 28px;
-        }
+/* envelope body */
 
-        .wax-seal {
+.envelope-body {
 
-            position: relative;
+    position: absolute;
 
-            width: 105px;
-            height: 105px;
+    inset: 0;
 
-            border-radius: 50%;
+    background:
+        linear-gradient(
+            145deg,
+            #f5d8c3,
+            #e5bca4
+        );
 
-            border: 4px solid #8b2631;
+    border-radius: 5px;
 
-            background:
-                radial-gradient(
-                    circle at 30% 25%,
-                    #c9505c,
-                    #8d1d29 45%,
-                    #4b080f 100%
-                );
+    overflow: hidden;
 
-            box-shadow:
+    box-shadow:
+        inset 0 0 0 1px rgba(100,30,20,.15);
+}
 
-                0 12px 35px rgba(0, 0, 0, 0.55),
 
-                inset 0 3px 5px
-                rgba(255, 255, 255, 0.2),
+/* left diagonal */
 
-                0 0 35px
-                rgba(225, 101, 113, 0.25);
+.envelope-body::before {
 
-            display: flex;
+    content: "";
 
-            justify-content: center;
+    position: absolute;
 
-            align-items: center;
+    inset: 0;
 
-            cursor: pointer;
+    background:
+        linear-gradient(
+            32deg,
+            transparent 49.5%,
+            rgba(105,42,30,.18) 50%,
+            transparent 50.5%
+        );
 
-            animation: sealPulse 2.3s ease-in-out infinite;
+}
 
-            transition:
-                transform 0.35s ease,
-                opacity 0.5s ease;
-        }
 
-        .wax-seal:hover {
-            transform:
-                scale(1.08)
-                rotate(-4deg);
-        }
+/* right diagonal */
 
-        .seal-heart {
-            font-size: 43px;
+.envelope-body::after {
 
-            color: #f8d5a3;
+    content: "";
 
-            text-shadow:
-                0 2px 5px rgba(0, 0, 0, 0.35);
-        }
+    position: absolute;
 
-        @keyframes sealPulse {
+    inset: 0;
 
-            0%,
-            100% {
-                box-shadow:
-                    0 12px 35px rgba(0, 0, 0, 0.55),
-                    0 0 15px rgba(225, 101, 113, 0.2);
-            }
+    background:
+        linear-gradient(
+            -32deg,
+            transparent 49.5%,
+            rgba(105,42,30,.18) 50%,
+            transparent 50.5%
+        );
 
-            50% {
-                box-shadow:
-                    0 12px 35px rgba(0, 0, 0, 0.55),
-                    0 0 40px rgba(225, 101, 113, 0.45);
-            }
-        }
+}
 
-        /* =========================================================
-           OPEN BUTTON
-        ========================================================= */
 
-        .open-button {
+/* =========================================================
+   ENVELOPE FLAP
+========================================================= */
 
-            border: 1px solid rgba(231, 201, 140, 0.8);
+.envelope-flap {
 
-            background:
-                rgba(30, 7, 10, 0.55);
+    position: absolute;
 
-            color: #fff3df;
+    top: 0;
+    left: 0;
 
-            padding: 14px 30px;
+    width: 100%;
+    height: 58%;
 
-            border-radius: 999px;
+    z-index: 5;
 
-            text-transform: uppercase;
+    background:
+        linear-gradient(
+            135deg,
+            #f8dfcc,
+            #e9c3ad
+        );
 
-            letter-spacing: 0.28em;
+    clip-path:
+        polygon(
+            0 0,
+            100% 0,
+            50% 100%
+        );
 
-            font-size: 11px;
+    transform-origin: top center;
 
-            cursor: pointer;
+    transition:
+        transform 1.3s
+        cubic-bezier(.2,.8,.2,1);
 
-            backdrop-filter: blur(8px);
+    backface-visibility: hidden;
+}
 
-            transition:
-                all 0.3s ease;
-        }
 
-        .open-button:hover {
+/* =========================================================
+   INNER PAPER
+========================================================= */
 
-            transform: translateY(-3px);
+.inner-card {
 
-            background:
-                rgba(100, 20, 30, 0.65);
+    position: absolute;
 
-            box-shadow:
-                0 0 30px
-                rgba(231, 201, 140, 0.2);
-        }
+    z-index: 2;
 
-        /* =========================================================
-           SAVE THE DATE
-        ========================================================= */
+    left: 8%;
+    right: 8%;
 
-        .save-date {
+    bottom: 5%;
 
-            position: absolute;
+    height: 82%;
 
-            z-index: 12;
+    background:
+        linear-gradient(
+            135deg,
+            #fffaf2,
+            #f4e7d7
+        );
 
-            text-align: center;
+    border-radius: 3px;
 
-            width: min(92%, 900px);
+    transform:
+        translateY(35%);
 
-            opacity: 0;
+    transition:
+        transform 1.5s
+        cubic-bezier(.15,.75,.25,1);
 
-            transform:
-                translateY(80px)
-                scale(0.9);
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.18);
+}
 
-            pointer-events: none;
 
-            transition:
-                opacity 1.4s ease,
-                transform 1.4s cubic-bezier(.2,.8,.2,1);
-        }
+/* =========================================================
+   WAX SEAL
+========================================================= */
 
-        .hero.opened .save-date {
+.wax-seal {
 
-            opacity: 1;
+    position: absolute;
 
-            transform:
-                translateY(0)
-                scale(1);
+    z-index: 20;
 
-            pointer-events: auto;
-        }
+    left: 50%;
+    top: 51%;
 
-        .save-label {
+    transform:
+        translate(-50%, -50%);
 
-            text-transform: uppercase;
+    width: 92px;
+    height: 92px;
 
-            letter-spacing: 0.45em;
+    border-radius: 50%;
 
-            font-size: 13px;
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            #c9575d,
+            #8f1e29 50%,
+            #570b12 100%
+        );
 
-            color: #e8c98c;
+    border:
+        4px solid #74151f;
 
-            margin-bottom: 15px;
-        }
+    display: flex;
 
-        .save-title {
+    align-items: center;
+    justify-content: center;
 
-            font-size: clamp(50px, 10vw, 100px);
+    box-shadow:
 
-            margin: 0;
+        0 8px 20px rgba(0,0,0,.45),
 
-            font-weight: 500;
+        inset 0 3px 5px
+        rgba(255,255,255,.2),
 
-            color: #ffe9bd;
+        0 0 30px
+        rgba(222,76,91,.25);
 
-            text-transform: uppercase;
+    transition:
+        transform .4s ease,
+        opacity .4s ease;
 
-            letter-spacing: 0.04em;
+    animation:
+        sealPulse 2.2s infinite;
+}
 
-            text-shadow:
-                0 5px 30px rgba(0, 0, 0, 0.45);
-        }
+.wax-seal::after {
 
-        .date {
+    content: "♥";
 
-            font-size:
-                clamp(22px, 4vw, 34px);
+    color: #f6d29c;
 
-            letter-spacing: 0.25em;
+    font-size: 38px;
 
-            margin: 18px 0 28px;
+    text-shadow:
+        0 2px 3px rgba(0,0,0,.4);
+}
 
-            color: #fff3df;
-        }
+@keyframes sealPulse {
 
-        .names {
+    0%, 100% {
+        box-shadow:
+            0 8px 20px rgba(0,0,0,.45),
+            0 0 15px rgba(222,76,91,.2);
+    }
 
-            font-family: "Great Vibes", cursive;
+    50% {
+        box-shadow:
+            0 8px 20px rgba(0,0,0,.45),
+            0 0 38px rgba(222,76,91,.5);
+    }
+}
 
-            font-size:
-                clamp(45px, 9vw, 82px);
 
-            line-height: 0.95;
+/* =========================================================
+   OPEN TEXT
+========================================================= */
 
-            color: #fff4e3;
+.open-text {
 
-            text-shadow:
-                0 5px 25px rgba(0, 0, 0, 0.6);
-        }
+    margin-top: 35px;
 
-        .names-heart {
+    color: #e9c98d;
 
-            color: #ec6973;
+    text-transform: uppercase;
 
-            font-family: Georgia, serif;
+    letter-spacing: .35em;
 
-            font-size: 0.55em;
+    font-size: 12px;
 
-            display: inline-block;
+    animation:
+        textPulse 2s infinite;
+}
 
-            animation:
-                heartbeat 1.2s infinite;
-        }
+@keyframes textPulse {
 
-        @keyframes heartbeat {
+    50% {
+        opacity: .45;
+    }
+}
 
-            0%,
-            100% {
-                transform: scale(1);
-            }
 
-            50% {
-                transform: scale(1.25);
-            }
-        }
+/* =========================================================
+   OPENING STATE
+========================================================= */
 
-        .scroll-indicator {
+.opening-screen.opened {
 
-            margin-top: 42px;
+    pointer-events: none;
 
-            font-size: 11px;
+    opacity: 0;
 
-            letter-spacing: 0.35em;
+    visibility: hidden;
+}
 
-            text-transform: uppercase;
 
-            animation:
-                scrollBounce 1.8s infinite;
+.opening-screen.opened
+.envelope-flap {
 
-            color: #f4dfc2;
-        }
+    transform:
+        rotateX(180deg);
+}
 
-        @keyframes scrollBounce {
 
-            50% {
-                transform: translateY(9px);
-            }
-        }
+.opening-screen.opened
+.inner-card {
 
-        /* =========================================================
-           LIGHT BURST
-        ========================================================= */
+    transform:
+        translateY(-25%);
+}
 
-        .light-burst {
 
-            position: fixed;
+.opening-screen.opened
+.wax-seal {
 
-            inset: 0;
+    transform:
+        translate(-50%, -50%)
+        scale(1.6)
+        rotate(20deg);
 
-            z-index: 50;
+    opacity: 0;
+}
 
-            background:
-                radial-gradient(
-                    circle,
-                    #fff7e5 0%,
-                    #f4dca8 18%,
-                    rgba(238, 189, 126, 0.8) 35%,
-                    transparent 70%
-                );
 
-            opacity: 0;
+.opening-screen.opened
+.envelope-wrapper {
 
-            pointer-events: none;
+    transform:
+        scale(1.15)
+        translateY(-20px);
 
-            transform: scale(0.2);
+    opacity: 0;
+}
 
-        }
 
-        .light-burst.active {
+/* =========================================================
+   HEART EXPLOSION
+========================================================= */
 
-            animation:
-                lightBurst 1.2s ease-out forwards;
-        }
+.heart {
 
-        @keyframes lightBurst {
+    position: fixed;
 
-            0% {
-                opacity: 0;
-                transform: scale(0.2);
-            }
+    z-index: 200;
 
-            35% {
-                opacity: 0.95;
-            }
+    left: 50%;
+    top: 50%;
 
-            100% {
-                opacity: 0;
-                transform: scale(2.5);
-            }
-        }
+    pointer-events: none;
 
-        /* =========================================================
-           COUPLE SECTION
-        ========================================================= */
+    font-size: 20px;
 
-        .couple-section {
+    color: #f58c98;
 
-            position: relative;
+    animation:
+        heartExplosion
+        1.6s
+        cubic-bezier(.15,.75,.25,1)
+        forwards;
+}
 
-            min-height: 100vh;
-            min-height: 100svh;
+@keyframes heartExplosion {
 
-            display: flex;
+    0% {
 
-            justify-content: center;
+        transform:
+            translate(-50%, -50%)
+            scale(.2)
+            rotate(0deg);
 
-            align-items: center;
+        opacity: 1;
+    }
 
-            overflow: hidden;
+    100% {
 
-            background: #16090b;
-        }
+        transform:
+            translate(
+                var(--x),
+                var(--y)
+            )
+            scale(
+                var(--scale)
+            )
+            rotate(
+                var(--rotation)
+            );
 
-        .couple-background {
+        opacity: 0;
+    }
+}
 
-            position: absolute;
 
-            inset: -5%;
+/* =========================================================
+   MAIN INVITATION
+========================================================= */
 
-            width: 110%;
-            height: 110%;
+.invitation {
 
-            object-fit: cover;
+    position: relative;
 
-            filter:
-                brightness(0.8)
-                saturate(1.08);
+    min-height: 100vh;
 
-            transform:
-                scale(1.05);
+    overflow: hidden;
 
-            transition:
-                transform 8s ease;
-        }
+    opacity: 0;
 
-        .couple-section.visible
-        .couple-background {
+    visibility: hidden;
 
-            transform:
-                scale(1.12);
-        }
+    transition:
+        opacity 1.5s ease,
+        visibility 1.5s ease;
+}
 
-        .couple-overlay {
 
-            position: absolute;
+/* THIS IS IMPORTANT:
+   The actual wedding information is completely
+   hidden until the envelope is opened.
+*/
 
-            inset: 0;
+.invitation.visible {
 
-            background:
-                linear-gradient(
-                    to bottom,
-                    rgba(12, 3, 5, 0.35),
-                    rgba(12, 3, 5, 0.75)
-                );
-        }
+    opacity: 1;
 
-        .couple-content {
+    visibility: visible;
+}
 
-            position: relative;
 
-            z-index: 5;
+/* =========================================================
+   COUPLE BACKGROUND
+========================================================= */
 
-            text-align: center;
+.hero {
 
-            padding: 30px;
+    position: relative;
 
-            max-width: 900px;
+    min-height: 100vh;
+    min-height: 100svh;
 
-            opacity: 0;
+    display: flex;
 
-            transform:
-                translateY(70px);
+    align-items: center;
+    justify-content: center;
 
-            transition:
-                opacity 1.2s ease,
-                transform 1.2s ease;
-        }
+    overflow: hidden;
 
-        .couple-section.visible
-        .couple-content {
+    background:
+        #210a0e;
+}
 
-            opacity: 1;
 
-            transform:
-                translateY(0);
-        }
+/*
+   ONE SINGLE VISUAL WORLD.
 
-        .couple-kicker {
+   We use ONLY couple.jpg.
 
-            color: #e8c98c;
+   There is no envelope image.
+*/
 
-            text-transform: uppercase;
+.hero-image {
 
-            letter-spacing: 0.38em;
+    position: absolute;
 
-            font-size: 12px;
-        }
+    inset: -5%;
 
-        .couple-title {
+    width: 110%;
+    height: 110%;
 
-            font-family:
-                "Great Vibes",
-                cursive;
+    object-fit: cover;
 
-            font-size:
-                clamp(60px, 12vw, 115px);
+    filter:
+        brightness(.58)
+        saturate(1.15);
 
-            font-weight: 400;
+    transform:
+        scale(1.03);
 
-            margin: 15px 0;
+    animation:
+        cinematicZoom 14s ease-in-out infinite alternate;
+}
 
-            line-height: 0.9;
+@keyframes cinematicZoom {
 
-            text-shadow:
-                0 5px 30px rgba(0,0,0,.6);
-        }
+    from {
+        transform: scale(1.03);
+    }
 
-        .couple-description {
+    to {
+        transform: scale(1.10);
+    }
+}
 
-            font-size:
-                clamp(18px, 3vw, 25px);
 
-            max-width: 650px;
+/* cinematic overlay */
 
-            margin: 30px auto;
+.hero::after {
 
-            line-height: 1.5;
-        }
+    content: "";
 
-        /* =========================================================
-           WEDDING DETAILS
-        ========================================================= */
+    position: absolute;
 
-        .details {
+    inset: 0;
 
-            position: relative;
+    background:
 
-            min-height: 100vh;
+        linear-gradient(
+            to bottom,
+            rgba(10,2,4,.35),
+            rgba(10,2,4,.5) 50%,
+            #120507 100%
+        );
 
-            padding:
-                100px 20px;
+    z-index: 2;
+}
 
-            background:
 
-                radial-gradient(
-                    circle at 20% 10%,
-                    rgba(216,107,115,.16),
-                    transparent 30%
-                ),
+/* =========================================================
+   HERO CONTENT
+========================================================= */
 
-                radial-gradient(
-                    circle at 80% 60%,
-                    rgba(231,201,140,.10),
-                    transparent 35%
-                ),
+.hero-content {
 
-                #16090b;
+    position: relative;
 
-            text-align: center;
-        }
+    z-index: 5;
 
-        .details-container {
+    text-align: center;
 
-            max-width: 950px;
+    width: min(92%, 900px);
 
-            margin: auto;
-        }
+    padding: 30px;
 
-        .details-kicker {
+    animation:
+        revealContent 2s ease forwards;
+}
 
-            color: #e8c98c;
+@keyframes revealContent {
 
-            text-transform: uppercase;
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
 
-            letter-spacing: 0.4em;
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-            font-size: 12px;
-        }
 
-        .details-title {
+.kicker {
 
-            font-family:
-                "Great Vibes",
-                cursive;
+    color: #e6c58a;
 
-            font-size:
-                clamp(55px, 10vw, 90px);
+    text-transform: uppercase;
 
-            font-weight: 400;
+    letter-spacing: .4em;
 
-            margin: 10px 0;
-        }
+    font-size: 12px;
 
-        .divider {
+    margin-bottom: 20px;
+}
 
-            color: #e8c98c;
 
-            font-size: 25px;
+.save-date {
 
-            margin: 20px 0 50px;
-        }
+    font-size:
+        clamp(44px, 9vw, 90px);
 
-        .events {
+    text-transform: uppercase;
 
-            display: grid;
+    font-weight: 500;
 
-            grid-template-columns:
-                repeat(2, 1fr);
+    letter-spacing: .05em;
 
-            gap: 25px;
-        }
+    color: #fff0d4;
 
-        .event-card {
+    text-shadow:
+        0 5px 30px rgba(0,0,0,.65);
+}
 
-            padding: 35px 20px;
 
-            border:
-                1px solid
-                rgba(231,201,140,.25);
+.date {
 
-            border-radius: 20px;
+    font-size:
+        clamp(22px, 4vw, 32px);
 
-            background:
-                rgba(255,255,255,.035);
+    letter-spacing: .25em;
 
-            transition:
-                transform .4s ease,
-                border-color .4s ease,
-                background .4s ease;
-        }
+    margin: 25px 0;
 
-        .event-card:hover {
+    color: #f5d6a2;
+}
 
-            transform:
-                translateY(-10px);
 
-            border-color:
-                rgba(231,201,140,.7);
+.names {
 
-            background:
-                rgba(255,255,255,.06);
-        }
+    font-family:
+        "Great Vibes",
+        cursive;
 
-        .event-date {
+    font-size:
+        clamp(48px, 9vw, 90px);
 
-            color: #e8c98c;
+    line-height: 1;
 
-            text-transform: uppercase;
+    text-shadow:
+        0 5px 30px rgba(0,0,0,.7);
+}
 
-            letter-spacing: .25em;
 
-            font-size: 12px;
-        }
+.heart-divider {
 
-        .event-title {
+    color: #ef7882;
 
-            font-size: 35px;
+    display: inline-block;
 
-            margin: 12px 0;
-        }
+    margin: 12px;
 
-        .event-description {
+    animation:
+        heartbeat 1.3s infinite;
+}
 
-            font-size: 18px;
+@keyframes heartbeat {
 
-            line-height: 1.5;
+    50% {
+        transform: scale(1.3);
+    }
+}
 
-            opacity: .8;
-        }
 
-        /* =========================================================
-           MUSIC BUTTON
-        ========================================================= */
+/* =========================================================
+   SCROLL INDICATOR
+========================================================= */
 
-        .music-button {
+.scroll-down {
 
-            position: fixed;
+    margin-top: 45px;
 
-            right: 20px;
+    font-size: 11px;
 
-            bottom: 20px;
+    letter-spacing: .35em;
 
-            z-index: 100;
+    text-transform: uppercase;
 
-            width: 50px;
+    animation:
+        scrollBounce 2s infinite;
+}
 
-            height: 50px;
+@keyframes scrollBounce {
 
-            border-radius: 50%;
+    50% {
+        transform: translateY(10px);
+    }
+}
 
-            border:
-                1px solid
-                rgba(231,201,140,.8);
 
-            background:
-                rgba(20,6,8,.75);
+/* =========================================================
+   DETAILS
+========================================================= */
 
-            color: #e8c98c;
+.details {
 
-            cursor: pointer;
+    position: relative;
 
-            backdrop-filter:
-                blur(10px);
+    min-height: 100vh;
 
-            transition:
-                transform .3s ease;
-        }
+    padding:
+        110px 20px;
 
-        .music-button:hover {
+    text-align: center;
 
-            transform:
-                scale(1.1);
-        }
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(211,107,113,.12),
+            transparent 30%
+        ),
+        #130609;
+}
 
-        /* =========================================================
-           MOBILE
-        ========================================================= */
 
-        @media (max-width: 650px) {
+.details-inner {
 
-            .opening {
-                width: 92%;
-            }
+    max-width: 950px;
 
-            .small-text {
-                font-size: 10px;
-            }
+    margin: auto;
+}
 
-            .opening-subtitle {
-                font-size: 17px;
-            }
 
-            .wax-seal {
-                width: 90px;
-                height: 90px;
-            }
+.section-title {
 
-            .events {
-                grid-template-columns: 1fr;
-            }
+    font-family:
+        "Great Vibes",
+        cursive;
 
-            .date {
-                letter-spacing: 0.14em;
-            }
+    font-size:
+        clamp(55px, 10vw, 90px);
 
-            .scroll-indicator {
-                margin-top: 30px;
-            }
-        }
+    font-weight: 400;
 
-        /* =========================================================
-           ACCESSIBILITY
-        ========================================================= */
+    margin-bottom: 50px;
+}
 
-        @media (prefers-reduced-motion: reduce) {
 
-            *,
-            *::before,
-            *::after {
+.events {
 
-                animation-duration:
-                    0.01ms !important;
+    display: grid;
 
-                animation-iteration-count:
-                    1 !important;
+    grid-template-columns:
+        repeat(2, 1fr);
 
-                transition-duration:
-                    0.01ms !important;
+    gap: 25px;
+}
 
-                scroll-behavior:
-                    auto !important;
-            }
-        }
 
-    </style>
+.event {
+
+    padding: 40px 25px;
+
+    border:
+        1px solid
+        rgba(231,201,140,.25);
+
+    border-radius: 20px;
+
+    background:
+        rgba(255,255,255,.035);
+
+    transition:
+        transform .4s ease,
+        border-color .4s ease;
+}
+
+
+.event:hover {
+
+    transform:
+        translateY(-10px);
+
+    border-color:
+        rgba(231,201,140,.7);
+}
+
+
+.event-date {
+
+    color: #e6c58a;
+
+    text-transform: uppercase;
+
+    letter-spacing: .25em;
+
+    font-size: 12px;
+}
+
+
+.event h3 {
+
+    font-size: 34px;
+
+    margin: 15px 0;
+}
+
+
+.event p {
+
+    font-size: 18px;
+
+    line-height: 1.6;
+
+    opacity: .8;
+}
+
+
+/* =========================================================
+   FINAL
+========================================================= */
+
+.final {
+
+    min-height: 70vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 50px 20px;
+
+    background: #130609;
+}
+
+
+.final-title {
+
+    font-family:
+        "Great Vibes",
+        cursive;
+
+    font-size:
+        clamp(60px, 12vw, 110px);
+}
+
+
+.final p {
+
+    margin-top: 20px;
+
+    font-size: 20px;
+
+    color: #e6c58a;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .envelope-wrapper {
+        width: 88vw;
+    }
+
+    .wax-seal {
+        width: 78px;
+        height: 78px;
+    }
+
+    .wax-seal::after {
+        font-size: 32px;
+    }
+
+    .events {
+        grid-template-columns: 1fr;
+    }
+
+    .date {
+        letter-spacing: .12em;
+    }
+
+    .names {
+        line-height: .9;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration:
+            .01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            .01ms !important;
+    }
+}
+
+</style>
 </head>
+
 
 <body>
 
 
-<!-- =============================================================
-     HERO / OPENING INVITATION
-============================================================= -->
+<!-- =========================================================
+     OPENING SCREEN
 
-<section class="hero" id="hero">
+     NOTHING ABOUT THE WEDDING DETAILS IS HERE.
 
-    <!-- Generated envelope artwork -->
+     User must open this before .invitation becomes visible.
+========================================================= -->
 
-    <img
-        class="hero-background"
-        src="assets/envelope.jpg"
-        alt=""
-        aria-hidden="true"
-    >
-
-    <div class="cinematic-overlay"></div>
-
-    <!-- Floating hearts and flowers -->
-
-    <div
-        class="particles"
-        id="particles"
-        aria-hidden="true"
-    ></div>
+<div
+    class="opening-screen"
+    id="openingScreen"
+>
 
 
-    <!-- =========================================================
-         INITIAL INVITATION
-    ========================================================= -->
+    <!-- decorative flowers -->
 
-    <div class="opening" id="opening">
-
-        <div class="small-text">
-            A little love is waiting for you
-        </div>
-
-        <h1 class="invitation-title">
-            Our Wedding
-        </h1>
-
-        <div class="opening-subtitle">
-            An invitation from our hearts
-        </div>
+    <div class="flower one">✿</div>
+    <div class="flower two">❀</div>
+    <div class="flower three">✿</div>
+    <div class="flower four">❀</div>
 
 
-        <!-- CLICKABLE WAX SEAL -->
+    <div class="envelope-wrapper">
 
-        <div class="seal-container">
+
+        <!-- =====================================================
+             CSS ENVELOPE
+        ===================================================== -->
+
+        <div
+            class="envelope"
+            id="envelope"
+            role="button"
+            tabindex="0"
+            aria-label="Open wedding invitation"
+        >
+
+            <div class="inner-card"></div>
+
+            <div class="envelope-body"></div>
+
+            <div class="envelope-flap"></div>
 
             <div
                 class="wax-seal"
                 id="waxSeal"
-                role="button"
-                tabindex="0"
-                aria-label="Open wedding invitation"
-            >
+            ></div>
 
-                <span class="seal-heart">
+        </div>
+
+
+        <div class="open-text">
+            Tap the seal to open
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     MAIN INVITATION
+
+     THIS ENTIRE SECTION STARTS HIDDEN.
+
+     It becomes visible ONLY after openInvitation()
+     runs.
+========================================================= -->
+
+<main
+    class="invitation"
+    id="invitation"
+>
+
+
+    <!-- =====================================================
+         HERO
+    ===================================================== -->
+
+    <section class="hero">
+
+
+        <!-- ONE SINGLE COUPLE IMAGE -->
+
+        <img
+            src="assets/couple.jpg"
+            class="hero-image"
+            alt="Aneesha and Dhanu"
+        >
+
+
+        <div class="hero-content">
+
+            <div class="kicker">
+                Together with our families
+            </div>
+
+
+            <h1 class="save-date">
+                Save the Date
+            </h1>
+
+
+            <div class="date">
+                15 · 16 AUGUST 2026
+            </div>
+
+
+            <div class="names">
+
+                Aneesha Yelichelamala
+
+                <br>
+
+                <span class="heart-divider">
                     ♥
                 </span>
 
+                <br>
+
+                Kadri Dhanu Reddy
+
+            </div>
+
+
+            <div class="scroll-down">
+
+                Scroll to discover
+
+                <br>
+
+                ↓
+
             </div>
 
         </div>
 
-
-        <button
-            class="open-button"
-            id="openButton"
-        >
-            Tap to Open
-        </button>
-
-    </div>
+    </section>
 
 
-    <!-- =========================================================
-         SAVE THE DATE
-    ========================================================= -->
+    <!-- =====================================================
+         DETAILS
+    ===================================================== -->
 
-    <div class="save-date" id="saveDate">
+    <section class="details">
 
-        <div class="save-label">
-            Together with our families
-        </div>
+        <div class="details-inner">
 
-        <h2 class="save-title">
-            Save the Date
-        </h2>
+            <div class="kicker">
+                The Celebration
+            </div>
 
-        <div class="date">
-            15 · 16 AUGUST 2026
-        </div>
-
-        <div class="names">
-
-            Aneesha Yelichelamala
-
-            <br>
-
-            <span class="names-heart">
-                ♥
-            </span>
-
-            <br>
-
-            Kadri Dhanu Reddy
-
-        </div>
-
-        <div class="scroll-indicator">
-
-            Scroll to Explore
-
-            <br>
-
-            ↓
-
-        </div>
-
-    </div>
-
-</section>
+            <h2 class="section-title">
+                Two Beautiful Days
+            </h2>
 
 
-<!-- =============================================================
-     COUPLE SECTION
-============================================================= -->
-
-<section
-    class="couple-section"
-    id="couple"
->
-
-    <img
-        class="couple-background"
-        src="assets/couple.jpg"
-        alt="Aneesha and Dhanu"
-    >
-
-    <div class="couple-overlay"></div>
-
-    <div class="couple-content">
-
-        <div class="couple-kicker">
-            Two hearts · One beautiful beginning
-        </div>
-
-        <h2 class="couple-title">
-            Aneesha & Dhanu
-        </h2>
-
-        <p class="couple-description">
-            Two souls, two stories and one beautiful
-            journey that begins with love.
-            We would be honoured to celebrate
-            this special moment with you.
-        </p>
-
-    </div>
-
-</section>
+            <div class="events">
 
 
-<!-- =============================================================
-     WEDDING DETAILS
-============================================================= -->
+                <div class="event">
 
-<section class="details">
+                    <div class="event-date">
+                        15 August 2026
+                    </div>
 
-    <div class="details-container">
+                    <h3>
+                        Celebration
+                    </h3>
 
-        <div class="details-kicker">
-            The Celebration
-        </div>
+                    <p>
+                        A beautiful day surrounded by
+                        family, friends, laughter and love.
+                    </p>
 
-        <h2 class="details-title">
-            Our Wedding
-        </h2>
-
-        <div class="divider">
-            ✦　♥　✦
-        </div>
-
-
-        <div class="events">
-
-            <div class="event-card">
-
-                <div class="event-date">
-                    15 August 2026
                 </div>
 
-                <h3 class="event-title">
-                    Day One
-                </h3>
 
-                <p class="event-description">
-                    A day filled with laughter,
-                    family, celebration and
-                    beautiful memories.
-                </p>
+                <div class="event">
 
-            </div>
+                    <div class="event-date">
+                        16 August 2026
+                    </div>
 
+                    <h3>
+                        Wedding
+                    </h3>
 
-            <div class="event-card">
+                    <p>
+                        The beginning of our beautiful
+                        new chapter together.
+                    </p>
 
-                <div class="event-date">
-                    16 August 2026
                 </div>
 
-                <h3 class="event-title">
-                    Day Two
-                </h3>
-
-                <p class="event-description">
-                    The beginning of a beautiful
-                    new chapter together.
-                </p>
 
             </div>
 
         </div>
 
+    </section>
 
-        <div style="margin-top:80px">
 
-            <div class="details-kicker">
-                With all our hearts
+    <!-- =====================================================
+         FINAL
+    ===================================================== -->
+
+    <section class="final">
+
+        <div>
+
+            <div class="final-title">
+                With Love
             </div>
 
-            <div
-                class="details-title"
-                style="font-size:60px"
-            >
-                Please Join Us
-            </div>
+            <p>
+                Aneesha & Dhanu
+            </p>
 
         </div>
 
-    </div>
-
-</section>
+    </section>
 
 
-<!-- =============================================================
-     CINEMATIC LIGHT TRANSITION
-============================================================= -->
-
-<div
-    class="light-burst"
-    id="lightBurst"
-></div>
-
-
-<!-- =============================================================
-     MUSIC BUTTON
-============================================================= -->
-
-<button
-    class="music-button"
-    id="musicButton"
-    aria-label="Toggle music"
->
-    ♪
-</button>
-
-
-<!-- Optional music.
-     Later place music.mp3 inside assets/
--->
-
-<audio
-    id="weddingMusic"
-    loop
-    preload="none"
->
-
-    <!--
-    <source
-        src="assets/music.mp3"
-        type="audio/mpeg"
-    >
-    -->
-
-</audio>
+</main>
 
 
 <script>
 
-    /* =========================================================
-       ELEMENTS
-    ========================================================= */
+/* =========================================================
+   ELEMENTS
+========================================================= */
 
-    const hero =
-        document.getElementById("hero");
+const openingScreen =
+    document.getElementById("openingScreen");
 
-    const waxSeal =
-        document.getElementById("waxSeal");
+const envelope =
+    document.getElementById("envelope");
 
-    const openButton =
-        document.getElementById("openButton");
+const waxSeal =
+    document.getElementById("waxSeal");
 
-    const opening =
-        document.getElementById("opening");
-
-    const saveDate =
-        document.getElementById("saveDate");
-
-    const particles =
-        document.getElementById("particles");
-
-    const lightBurst =
-        document.getElementById("lightBurst");
-
-    const couple =
-        document.getElementById("couple");
-
-    const music =
-        document.getElementById("weddingMusic");
-
-    const musicButton =
-        document.getElementById("musicButton");
+const invitation =
+    document.getElementById("invitation");
 
 
-    let invitationOpened = false;
+let opened = false;
 
 
-    /* =========================================================
-       CREATE FLOATING PARTICLES
-    ========================================================= */
+/* =========================================================
+   CREATE HEART EXPLOSION
+========================================================= */
 
-    function createParticle(
-        symbol,
-        type
-    ) {
+function createHearts() {
 
-        const particle =
-            document.createElement("span");
-
-        particle.classList.add("particle");
-
-        particle.innerHTML =
-            symbol;
-
-        particle.style.left =
-            Math.random() * 100 + "%";
-
-        particle.style.fontSize =
-            10 + Math.random() * 20 + "px";
-
-        particle.style.animationDuration =
-            5 + Math.random() * 8 + "s";
-
-        particle.style.animationDelay =
-            Math.random() * 3 + "s";
-
-        particle.style.setProperty(
-            "--drift",
-            (Math.random() - 0.5) * 250 + "px"
-        );
-
-        if (type === "heart") {
-
-            particle.style.color =
-                Math.random() > 0.5
-                    ? "#ff9ca5"
-                    : "#ffd6db";
-
-        }
-
-        if (type === "petal") {
-
-            particle.style.color =
-                Math.random() > 0.5
-                    ? "#f4b0b8"
-                    : "#ffe2c4";
-        }
-
-        particles.appendChild(
-            particle
-        );
-
-
-        setTimeout(
-            () => particle.remove(),
-            14000
-        );
-    }
-
-
-    /* =========================================================
-       NORMAL AMBIENT PARTICLES
-    ========================================================= */
-
-    function ambientParticles() {
-
-        createParticle(
-            "♥",
-            "heart"
-        );
-
-        createParticle(
-            "✿",
-            "petal"
-        );
-    }
+    const symbols = [
+        "♥",
+        "♡",
+        "✦",
+        "✿",
+        "❀"
+    ];
 
 
     for (
         let i = 0;
-        i < 25;
+        i < 80;
         i++
     ) {
 
+        const heart =
+            document.createElement("div");
+
+        heart.className =
+            "heart";
+
+        heart.textContent =
+            symbols[
+                Math.floor(
+                    Math.random() *
+                    symbols.length
+                )
+            ];
+
+
+        const angle =
+            Math.random() *
+            Math.PI * 2;
+
+        const distance =
+            150 +
+            Math.random() * 500;
+
+
+        const x =
+            Math.cos(angle) *
+            distance;
+
+        const y =
+            Math.sin(angle) *
+            distance;
+
+
+        heart.style.setProperty(
+            "--x",
+            `${x}px`
+        );
+
+        heart.style.setProperty(
+            "--y",
+            `${y}px`
+        );
+
+        heart.style.setProperty(
+            "--scale",
+            `${0.5 + Math.random() * 1.2}`
+        );
+
+        heart.style.setProperty(
+            "--rotation",
+            `${Math.random() * 720 - 360}deg`
+        );
+
+
+        heart.style.fontSize =
+            `${12 + Math.random() * 25}px`;
+
+
+        heart.style.animationDelay =
+            `${Math.random() * .35}s`;
+
+
+        document.body.appendChild(
+            heart
+        );
+
+
         setTimeout(
-            ambientParticles,
-            i * 300
+            () => heart.remove(),
+            2300
         );
     }
+}
 
 
-    setInterval(
-        ambientParticles,
-        1500
+/* =========================================================
+   OPEN INVITATION
+========================================================= */
+
+function openInvitation() {
+
+    if (opened) {
+        return;
+    }
+
+    opened = true;
+
+
+    /* -------------------------------------------------------
+       1. BREAK SEAL
+    ------------------------------------------------------- */
+
+    waxSeal.style.animation =
+        "none";
+
+    waxSeal.animate(
+
+        [
+            {
+                transform:
+                    "translate(-50%, -50%) scale(1) rotate(0deg)",
+                opacity: 1
+            },
+
+            {
+                transform:
+                    "translate(-50%, -50%) scale(1.15) rotate(-10deg)",
+                opacity: 1
+            },
+
+            {
+                transform:
+                    "translate(-50%, -50%) scale(0) rotate(45deg)",
+                opacity: 0
+            }
+        ],
+
+        {
+            duration: 700,
+
+            easing:
+                "cubic-bezier(.2,.8,.2,1)",
+
+            fill:
+                "forwards"
+        }
     );
 
 
-    /* =========================================================
-       EXPLOSION WHEN SEAL IS OPENED
-    ========================================================= */
+    /* -------------------------------------------------------
+       2. OPEN ENVELOPE
+    ------------------------------------------------------- */
 
-    function loveExplosion() {
+    setTimeout(
+        () => {
 
-        const symbols = [
-            "♥",
-            "♥",
-            "✿",
-            "✦",
-            "♡",
-            "❀"
-        ];
-
-        for (
-            let i = 0;
-            i < 70;
-            i++
-        ) {
-
-            const symbol =
-                symbols[
-                    Math.floor(
-                        Math.random() *
-                        symbols.length
-                    )
-                ];
-
-            const particle =
-                document.createElement(
-                    "span"
-                );
-
-            particle.classList.add(
-                "particle"
+            openingScreen.classList.add(
+                "opened"
             );
 
-            particle.innerHTML =
-                symbol;
+        },
+        250
+    );
 
-            particle.style.left =
-                "50%";
 
-            particle.style.top =
-                "50%";
+    /* -------------------------------------------------------
+       3. HEART / PETAL EXPLOSION
+    ------------------------------------------------------- */
 
-            particle.style.fontSize =
-                12 + Math.random() * 24 + "px";
+    setTimeout(
+        createHearts,
+        350
+    );
 
-            particle.style.animation =
-                "none";
 
-            particle.style.opacity =
-                "1";
+    /* -------------------------------------------------------
+       4. REVEAL ALL WEDDING INFORMATION
+    ------------------------------------------------------- */
 
-            const angle =
-                Math.random() *
-                Math.PI *
-                2;
+    setTimeout(
+        () => {
 
-            const distance =
-                150 +
-                Math.random() * 500;
-
-            const x =
-                Math.cos(angle) *
-                distance;
-
-            const y =
-                Math.sin(angle) *
-                distance;
-
-            particle.animate(
-
-                [
-                    {
-                        transform:
-                            "translate(-50%, -50%) scale(.3)",
-                        opacity: 1
-                    },
-
-                    {
-                        transform:
-                            `translate(
-                                calc(-50% + ${x}px),
-                                calc(-50% + ${y}px)
-                            )
-                            rotate(${Math.random() * 720}deg)
-                            scale(1.2)`,
-
-                        opacity: 0
-                    }
-                ],
-
-                {
-                    duration:
-                        900 +
-                        Math.random() * 1000,
-
-                    easing:
-                        "cubic-bezier(.15,.8,.3,1)"
-                }
-
+            invitation.classList.add(
+                "visible"
             );
 
-            particles.appendChild(
-                particle
-            );
+            /*
+               Remove opening screen from
+               the document after animation.
+            */
 
             setTimeout(
-                () => particle.remove(),
-                2200
+                () => {
+
+                    openingScreen.style.display =
+                        "none";
+
+                },
+                1600
             );
-        }
-    }
+
+        },
+        1100
+    );
+
+}
 
 
-    /* =========================================================
-       OPEN INVITATION
-    ========================================================= */
+/* =========================================================
+   CLICK
+========================================================= */
 
-    function openInvitation() {
-
-        if (invitationOpened) {
-            return;
-        }
-
-        invitationOpened = true;
+envelope.addEventListener(
+    "click",
+    openInvitation
+);
 
 
-        /* Seal animation */
+/* =========================================================
+   KEYBOARD ACCESS
+========================================================= */
 
-        waxSeal.animate(
-
-            [
-                {
-                    transform:
-                        "scale(1) rotate(0deg)",
-                    opacity: 1
-                },
-
-                {
-                    transform:
-                        "scale(1.2) rotate(-8deg)",
-                    opacity: 1
-                },
-
-                {
-                    transform:
-                        "scale(.1) rotate(35deg)",
-                    opacity: 0
-                }
-
-            ],
-
-            {
-                duration: 800,
-
-                easing:
-                    "cubic-bezier(.2,.8,.2,1)",
-
-                fill: "forwards"
-            }
-
-        );
-
-
-        /* Love explosion */
-
-        loveExplosion();
-
-
-        /* Light transition */
-
-        setTimeout(
-            () => {
-
-                lightBurst.classList.add(
-                    "active"
-                );
-
-            },
-            350
-        );
-
-
-        /* Open hero */
-
-        setTimeout(
-            () => {
-
-                hero.classList.add(
-                    "opened"
-                );
-
-            },
-            450
-        );
-
-
-        /*
-            Automatically move toward
-            couple section after the
-            Save The Date has appeared.
-        */
-
-        setTimeout(
-            () => {
-
-                couple.scrollIntoView({
-                    behavior: "smooth"
-                });
-
-            },
-            6000
-        );
-
-
-        /* Try music after user interaction */
+envelope.addEventListener(
+    "keydown",
+    function(event) {
 
         if (
-            music.querySelector(
-                "source"
-            )
+            event.key === "Enter" ||
+            event.key === " "
         ) {
 
-            music.play().catch(
-                () => {}
-            );
+            event.preventDefault();
 
-            musicButton.innerHTML =
-                "❚❚";
+            openInvitation();
         }
 
     }
-
-
-    /* =========================================================
-       CLICK EVENTS
-    ========================================================= */
-
-    waxSeal.addEventListener(
-        "click",
-        openInvitation
-    );
-
-    openButton.addEventListener(
-        "click",
-        openInvitation
-    );
-
-
-    /* Keyboard accessibility */
-
-    waxSeal.addEventListener(
-        "keydown",
-        function(event) {
-
-            if (
-                event.key === "Enter" ||
-                event.key === " "
-            ) {
-
-                openInvitation();
-
-            }
-
-        }
-    );
-
-
-    /* =========================================================
-       COUPLE SECTION SCROLL ANIMATION
-    ========================================================= */
-
-    const observer =
-        new IntersectionObserver(
-
-            function(entries) {
-
-                entries.forEach(
-                    function(entry) {
-
-                        if (
-                            entry.isIntersecting
-                        ) {
-
-                            entry.target.classList.add(
-                                "visible"
-                            );
-
-                        }
-
-                    }
-                );
-
-            },
-
-            {
-                threshold: 0.35
-            }
-
-        );
-
-
-    observer.observe(
-        couple
-    );
-
-
-    /* =========================================================
-       MUSIC BUTTON
-    ========================================================= */
-
-    musicButton.addEventListener(
-        "click",
-        function() {
-
-            if (
-                !music.querySelector(
-                    "source"
-                )
-            ) {
-
-                alert(
-                    "Add your wedding music as assets/music.mp3 first."
-                );
-
-                return;
-            }
-
-
-            if (
-                music.paused
-            ) {
-
-                music.play();
-
-                musicButton.innerHTML =
-                    "❚❚";
-
-            } else {
-
-                music.pause();
-
-                musicButton.innerHTML =
-                    "♪";
-
-            }
-
-        }
-    );
-
+);
 
 </script>
 
